@@ -1,0 +1,79 @@
+@JwtJsonAuth_HostAddress = http://localhost:5101
+@JwtAccessToken_Admin = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1bmlxdWVfbmFtZSI6Inl1dmEiLCJyb2xlIjoiYWRtaW4iLCJuYmYiOjE3NTk1NTAxMjAsImV4cCI6MTc1OTU1MTAyMCwiaWF0IjoxNzU5NTUwMTIwfQ.pwHh207AHH_S5D8u70CvCPDCFDPqNiijPgr0DcHu_Ow
+@JwtRefereshToken_Admin = K5B+m4ubGqj1HpEWh9TbXgqGNWgzx8i93zVrTRSC5jcWsyWgX2FPS5Ytc0a2lxOnBH0aZixXkdxAUK2I0WUtew==
+@JwtAccessToken_User = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjIiLCJ1bmlxdWVfbmFtZSI6ImphY2siLCJyb2xlIjoidXNlciIsIm5iZiI6MTc1OTU0ODcxMiwiZXhwIjoxNzU5NTQ5NjEyLCJpYXQiOjE3NTk1NDg3MTJ9.YknJ0kvw2TtOZ03D5-tIfVzY86Mu3HlSQQwO1RkrS2Q
+@JwtRefereshToken_User = mUqh16/Ocs4i7F8g37LxhJ1RLKcT0DHVdFbtPGu4tzKNi7R/13R9w9nYIBBtx7hkDz0u7f0A15RDmxlZagqO7Q==
+
+### Login as Admin
+POST {{JwtJsonAuth_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "yuva",
+  "password": "yuva123"
+}
+
+###
+
+POST {{JwtJsonAuth_HostAddress}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "jack",
+  "password": "jack456"
+}
+
+###
+### Access Admin Data
+
+### (Admin)
+GET {{JwtJsonAuth_HostAddress}}/data/admindata
+Authorization: Bearer {{JwtAccessToken_Admin}}
+
+### (User)
+GET {{JwtJsonAuth_HostAddress}}/data/admindata
+Authorization: Bearer {{JwtAccessToken_User}}
+
+###
+
+### Access User Data
+
+### (User)
+GET {{JwtJsonAuth_HostAddress}}/data/userdata
+Authorization: Bearer {{JwtAccessToken_Admin}}
+
+### (Admin)
+GET {{JwtJsonAuth_HostAddress}}/data/userdata
+Authorization: Bearer {{JwtAccessToken_User}}
+
+###
+
+### Access General Data
+
+### Admin
+GET {{JwtJsonAuth_HostAddress}}/data/generaldata
+Authorization: Bearer {{JwtAccessToken_Admin}}
+
+### User
+GET {{JwtJsonAuth_HostAddress}}/data/generaldata
+Authorization: Bearer {{JwtAccessToken_User}}
+###
+
+### Refresh Token
+
+### Admin
+POST {{JwtJsonAuth_HostAddress}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{JwtRefereshToken_Admin}}"
+}
+
+### User
+POST {{JwtJsonAuth_HostAddress}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{JwtRefereshToken_User}}"
+}
